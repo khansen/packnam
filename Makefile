@@ -1,7 +1,8 @@
 INSTALL = install
-CFLAGS = -Wall -g
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Wconversion -g
 LFLAGS =
 OBJS = packnam.o
+PYTHON ?= python3
 
 prefix = /usr/local
 datarootdir = $(prefix)/share
@@ -29,6 +30,9 @@ packnam: $(OBJS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
+
+test: packnam
+	$(PYTHON) tests/test_packnam.py
 
 install: packnam
 	@echo "Installing binary to $(bindir)"
@@ -87,4 +91,4 @@ doc: packnam-refentry.docbook
 clean:
 	rm -f $(OBJS) packnam packnam.exe
 
-.PHONY: clean install uninstall doc
+.PHONY: clean test install uninstall doc

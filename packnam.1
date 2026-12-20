@@ -2,12 +2,12 @@
 .\"     Title: packnam
 .\"    Author: Kent Hansen
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 11/09/2025
+.\"      Date: 12/20/2026
 .\"    Manual: packnam
 .\"    Source: packnam 1.0
 .\"  Language: English
 .\"
-.TH "PACKNAM" "1" "11/09/2025" "packnam 1\&.0" "packnam"
+.TH "PACKNAM" "1" "12/20/2026" "packnam 1\&.0" "packnam"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -57,14 +57,14 @@ row 3: 0 1 0 1 0 4
 .RS 4
 Use
 \fInum\fR
-as nametable width (tiles per row)\&. If this option is not specified, the width is 32 (i\&.e\&. the full width of a NES hardware nametable)\&.
+tiles per input row (1 to 1024, default 32)\&. The start address advances by 32 bytes per row, the width of a NES hardware nametable, regardless of the input width\&.
 .RE
 .PP
 \fB\-\-vram\-address\fR=\fInum\fR
 .RS 4
 Use
 \fInum\fR
-as VRAM start address (i\&.e\&. where the first row will be decoded to)\&. This is used to control where in the NES hardware nametable the tile indexes should be written to; for example, to center the graphic or right\-align it\&. If this option is not specified, the VRAM start address will be 0x2000 (beginning of NES hardware nametable #0)\&.
+as the VRAM address of the first row\&. Adjust this address to center or right\-align the graphic\&. The default is 0x2000, the beginning of NES hardware nametable #0\&. All rows must fit in the output format\*(Aqs 16\-bit address range (0 to 0xFFFF)\&.
 .RE
 .PP
 \fB\-\-output\fR=\fIfile\fR
@@ -103,7 +103,7 @@ Print program version\&.
 .PP
 The input nametable is typically one produced by the
 \fBpackchr\fR
-tool, or by your favorite hex editor (extra points!)\&. It\*(Aqs just a series of tile indexes, each index being one byte (references a tile in the range 0\&.\&.255)\&.
+tool, or by your favorite hex editor (extra points!)\&. It\*(Aqs just a series of tile indexes, each index being one byte (references a tile in the range 0\&.\&.255)\&. The input can contain up to 1024 bytes\&. A short final row is encoded without padding\&.
 .SS "Output"
 .PP
 The output is a sequence of strings of the following format:
