@@ -1,0 +1,28 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            cc: gcc
+          - os: macos-latest
+            cc: clang
+            sanitizers: -fsanitize=address,undefined
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and test with ${{ matrix.cc }}
+        env:
+          CC: ${{ matrix.cc }}
+          SANITIZERS: ${{ matrix.sanitizers }}
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          make test CFLAGS="-std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Werror $SANITIZERS" \
+                    LFLAGS="$SANITIZERS"

@@ -4,5 +4,8 @@ array of tile indexes) into a format that can be readily decoded by
 
 See INSTALL for installation instructions.
 
+Run "make test" to build packnam and run the command-line tests with
+Python 3. The tests use only the Python standard library.
+
 See doc/index.html for documentation, or do "man packnam" after
 installation.
